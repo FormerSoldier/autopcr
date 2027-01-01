@@ -67,6 +67,8 @@ class explore_mana(explore_sweep):
 class underground_skip(Module):
     async def do_task(self, client: pcrclient):
         infos = await client.get_dungeon_info()
+        if infos.enter_area_id is None:
+            infos.enter_area_id = 0
         if not infos.dungeon_cleared_area_id_list:
             infos.dungeon_cleared_area_id_list = []
         not_max_stop = self.get_config("underground_not_max_stop")
@@ -153,6 +155,8 @@ class special_underground_skip(Module):
             raise SkipError("当前无特别地下城")
 
         infos = await client.get_dungeon_info()
+        if infos.enter_area_id is None:
+            infos.enter_area_id = 0
 
         special_dungeon_area = db.get_open_secret_dungeon_area()
         _special_info = None
